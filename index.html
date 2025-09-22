@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arthritis Empathy Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">Empathy Simulation</div>
+            <div class="audio-controls">
+              <button class="audio-toggle" onclick="toggleAudio()" title="Toggle Background Audio">
+                <span class="audio-icon">🔊</span>
+              </button>
+              <input type="range" class="volume-slider" min="0" max="100" value="30" onchange="setVolume(this.value)">
+            </div>
+
+            <audio id="backgroundAudio" loop preload="auto">
+              <source src="audio/gentle-rain.mp3" type="audio/mpeg">
+              <source src="audio/gentle-rain.ogg" type="audio/ogg">
+              Your browser does not support the audio element.
+            </audio>
+            <button class="contrast-toggle" onclick="toggleContrast()">Toggle High Contrast</button>
+        </header>
+
+        <div class="scene active" id="landing">
+            <div class="landing">
+                <h1>Understanding Arthritis Through Empathy</h1>
+                <p>This simulation will help you experience life through the eyes of individuals living with arthritis. You'll follow animal characters through their daily challenges and reflect on their experiences to build deeper understanding and empathy.</p>
+                <button class="btn" onclick="startSimulation()">Begin Simulation</button>
+            </div>
+        </div>
+
+        <div class="scene" id="scenario1">
+            <div class="progress">
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 20%"></div>
+              </div>
+              <div class="progress-text">Scenario 1 of 5</div>
+            </div>
+            <div class="story-view">
+                <div class="story-container">
+                    <img src="images/scene1.gif" alt="Elliot the Elephant slowly getting up from bed, showing morning stiffness and joint pain" class="character-image" loading="lazy">
+                    <div class="story-content">
+                        <h2>Slow to Rise</h2>
+                        <div class="story-text">
+                            <p>Sunlight creeps through the curtains as Elliot the Elephant slowly wakes up. His joints feel like rusty hinges after a night's rest. Every morning brings the same challenge - his body feels stiff and unwilling to move.</p>
+                            <p>As Elliot tries to sit up from bed, each movement sends waves of discomfort through his large frame. His wife Pippa notices his struggle and says, "Come on, Elliot! We're going to be late if you don't hurry up!"</p>
+                            <p>Elliot takes a deep breath and continues his slow, careful movements, knowing that rushing will only make things worse.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-reflect" onclick="showReflection(1)">Reflect on This Story</button>
+                </div>
+            </div>
+
+            <div class="reflection-view hidden">
+                <div class="reflection-container">
+                    <h3>Reflection Questions</h3>
+                    <div class="question">
+                        <label for="q1_1">What do you think Elliot was feeling while trying to sit up from bed?</label>
+                        <textarea id="q1_1" placeholder="Share your thoughts..."></textarea>
+                    </div>
+                    <div class="question">
+                        <label for="q1_2">What could you have said instead of what Pippa said?</label>
+                        <textarea id="q1_2" placeholder="Share your thoughts..."></textarea>
+                    </div>
+                    <div class="navigation">
+                        <button class="btn-secondary btn" onclick="showStory(1)">Back to Story</button>
+                        <button class="btn" onclick="submitReflection(1)">Submit & Continue</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scene" id="scenario2">
+            <div class="progress">
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 40%"></div>
+              </div>
+              <div class="progress-text">Scenario 2 of 5</div>
+            </div>
+            <div class="story-view">
+                <div class="story-container">
+                    <img src="images/scene2.gif" alt="Sherry the Squirrel typing slowly at work, pausing to stretch her paws due to rheumatoid arthritis pain" class="character-image" loading="lazy">
+                    <div class="story-content">
+                        <h2>The Break-Room Whisper</h2>
+                        <div class="story-text">
+                            <p>Sherry the Squirrel types slowly at her workstation, her small paws moving deliberately across the keyboard. The rheumatoid arthritis makes her fingers ache, especially during flare-ups like today.</p>
+                            <p>During her lunch break, she overhears two coworkers in the break room: "Have you noticed how slow Sherry's been lately? She used to be so quick with everything. I wonder if she's just getting lazy."</p>
+                            <p>Sherry's heart sinks as she realizes they're talking about her. She knows her condition isn't visible to others, making it hard for them to understand her daily struggles.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-reflect" onclick="showReflection(2)">Reflect on This Story</button>
+                </div>
+            </div>
+
+            <div class="reflection-view hidden">
+                <div class="reflection-container">
+                    <h3>Reflection Questions</h3>
+                    <div class="question">
+                        <label for="q2_1">What do you think Sherry felt when she heard her coworkers?</label>
+                        <textarea id="q2_1" placeholder="Share your thoughts..."></textarea>
+                    </div>
+                    <div class="question">
+                        <label for="q2_2">How would you have handled it differently?</label>
+                        <textarea id="q2_2" placeholder="Share your thoughts..."></textarea>
+                    </div>
+                    <div class="navigation">
+                        <button class="btn-secondary btn" onclick="showStory(2)">Back to Story</button>
+                        <button class="btn" onclick="submitReflection(2)">Submit & Continue</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scene" id="scenario3">
+            <div class="progress">
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 60%"></div>
+              </div>
+              <div class="progress-text">Scenario 3 of 5</div>
+            </div>
+            <div class="story-view">
+                <div class="story-container">
+                    <img src="images/scene3.gif" alt="Finn the Fox struggling to stack building blocks due to juvenile arthritis affecting his fine motor skills" class="character-image" loading="lazy">
+                    <div class="story-content">
+                        <h2>Blocks on the Carpet</h2>
+                        <div class="story-text">
+                            <p>Finn the Fox is sitting cross-legged on the floor, trying to stack blocks with his friends. His juvenile idiopathic arthritis makes his small paws stiff and clumsy today.</p>
+                            <p>As the blocks tumble down for the third time, his nanny notices and says, "Finn, you need to be more careful! Look how nicely the other children are building. Try harder!"</p>
+                            <p>Finn's ears droop as he looks at his friends' tall towers, then at his scattered blocks. He wants to explain that his paws hurt, but he doesn't have the words to describe what he's feeling.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-reflect" onclick="showReflection(3)">Reflect on This Story</button>
+                </div>
+            </div>
+
+            <div class="reflection-view hidden">
+                <div class="reflection-container">
+                    <h3>Reflection Questions</h3>
+                    <div class="question">
+                        <label for="q3_1">How do you think Finn felt after the nanny's reaction?</label>
+                        <textarea id="q3_1" placeholder="Share your thoughts..."></textarea>
+                    </div>
+                    <div class="question">
+                        <label for="q3_2">What could the nanny have said or done differently?</label>
+                        <textarea id="q3_2" placeholder="Share your thoughts..."></textarea>
+                    </div>
+                    <div class="navigation">
+                        <button class="btn-secondary btn" onclick="showStory(3)">Back to Story</button>
+                        <button class="btn" onclick="submitReflection(3)">Submit & Continue</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scene" id="scenario4">
+            <div class="progress">
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 80%"></div>
+              </div>
+              <div class="progress-text">Scenario 4 of 5</div>
+            </div>
+            <div class="story-view">
+                <div class="story-container">
+                    <img src="images/scene4.gif" alt="Max the Bear slowly and carefully standing up from sofa, showing the effort required due to juvenile arthritis" class="character-image" loading="lazy">
+                    <div class="story-content">
+                        <h2>Groceries at the Door</h2>
+                        <div class="story-text">
+                            <p>Max the Bear gets up slowly from the sofa when he hears the doorbell. The grocery delivery has arrived, and his father asked him to get it. His juvenile arthritis makes his knees ache as he stands.</p>
+                            <p>As Max walks slowly toward the door, his father calls out impatiently, "Max, hurry up! The delivery person is waiting. Why are you moving like an old bear?"</p>
+                            <p>Max's shoulders slump as he continues his careful walk to the door, wishing his father understood that he's not being slow on purpose.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-reflect" onclick="showReflection(4)">Reflect on This Story</button>
+                </div>
+            </div>
+
+            <div class="reflection-view hidden">
+                <div class="reflection-container">
+                    <h3>Reflection Questions</h3>
+                    <div class="question">
+                        <label for="q4_1">What was Max feeling hearing his father's comment?</label>
+                        <textarea id="q4_1" placeholder="Share your thoughts..."></textarea>
+                    </div>
+                    <div class="question">
+                        <label for="q4_2">How could his father be more understanding?</label>
+                        <textarea id="q4_2" placeholder="Share your thoughts..."></textarea>
+                    </div>
+                    <div class="navigation">
+                        <button class="btn-secondary btn" onclick="showStory(4)">Back to Story</button>
+                        <button class="btn" onclick="submitReflection(4)">Submit & Continue</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scene" id="scenario5">
+            <div class="progress">
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 100%"></div>
+              </div>
+              <div class="progress-text">Scenario 5 of 5</div>
+            </div>
+            <div class="story-view">
+                <div class="story-container">
+                    <img src="images/scene5.gif" alt="Gregory and Lydia the Larks walking slowly together, showing how osteoarthritis affects their pace and relationship" class="character-image" loading="lazy">
+                    <div class="story-content">
+                        <h2>Steps to the Front Door</h2>
+                        <div class="story-text">
+                            <p>Gregory the Lark walks slowly beside his wife Lydia as they approach their front door after a short walk around the block. His osteoarthritis makes each step deliberate and careful.</p>
+                            <p>Lydia, feeling tired herself, sighs and says, "Gregory, I'm exhausted from walking so slowly. Can't you try to move a little faster? We've barely made it around the block."</p>
+                            <p>Gregory feels a mix of frustration and sadness, knowing that his condition affects not just him, but also limits what he and Lydia can do together.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-reflect" onclick="showReflection(5)">Reflect on This Story</button>
+                </div>
+            </div>
+
+            <div class="reflection-view hidden">
+                <div class="reflection-container">
+                    <h3>Reflection Questions</h3>
+                    <div class="question">
+                        <label for="q5_1">What might Gregory be experiencing physically and emotionally?</label>
+                        <textarea id="q5_1" placeholder="Share your thoughts..."></textarea>
+                    </div>
+                    <div class="question">
+                        <label for="q5_2">How could Lydia support him while expressing her tiredness?</label>
+                        <textarea id="q5_2" placeholder="Share your thoughts..."></textarea>
+                    </div>
+                    <div class="navigation">
+                        <button class="btn-secondary btn" onclick="showStory(5)">Back to Story</button>
+                        <button class="btn" onclick="submitReflection(5)">Complete Simulation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scene" id="completion">
+            <div class="completion">
+                <h2>Simulation Complete</h2>
+                <p>Thank you for taking the time to experience these stories and reflect on the challenges faced by individuals living with arthritis. Your insights and empathy can make a real difference in how you support and understand others.</p>
+                <p>Remember: Arthritis affects people of all ages, and the challenges are often invisible to others. Your understanding and patience can provide tremendous support to those living with these conditions.</p>
+                <div class="navigation">
+                    <button class="btn" onclick="restartSimulation()">Start Over</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="message-overlay" id="messageOverlay">
+      <div class="message-box">
+        <div class="message-icon" id="messageIcon">✨</div>
+        <div class="message-title" id="messageTitle">Great Work!</div>
+        <div class="message-text" id="messageText">Thank you for your thoughtful reflections!</div>
+        <button class="message-button" onclick="hideCustomMessage()">Continue</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
